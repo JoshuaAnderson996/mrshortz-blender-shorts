@@ -16,7 +16,7 @@ The project root `R` is the folder that contains `08_sister_blender/scripts/anim
 3. `~/Documents/RobloxClaudeAnimation`
 4. `~/mrshortz-blender-shorts`
 
-If it isn't on the PC, ask the user whether to clone their copy of the repo (it's private, so they need access), then follow `setup/SETUP.md`.
+If it isn't on the PC, ask the user whether to clone it (`git clone https://github.com/JoshuaAnderson996/mrshortz-blender-shorts.git`), then follow `setup/SETUP.md`.
 
 Then run `python setup/check_setup.py` from `R`. It checks:
 - Blender (`$BLENDER` or the default install path)

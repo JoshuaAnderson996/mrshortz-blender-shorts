@@ -16,8 +16,6 @@ It takes about 15 minutes. Everything is free except the voice, which is optiona
 git clone https://github.com/JoshuaAnderson996/mrshortz-blender-shorts.git
 cd mrshortz-blender-shorts
 ```
-The repo is private, so you need to be added as a collaborator first.
-
 The clone includes the starter scene `base/Base.blend` (about 21 MB). It holds the street, all 15 rigged characters with their faces, and the earlier films' props, with every texture packed.
 
 ## 3. Install the skill

@@ -46,4 +46,7 @@ python 17_robot/post/robot_post.py <nframes> && bash 17_robot/post/final_robot.s
 - **The older films' cast files.** `run_whistle.py` … `run_xmas.py` open their own `*Cast.blend`, so on a fresh clone they're for reference. Lucia (which falls back to Base.blend) and new films build fine.
 
 ## Credits
-The core Blender tooling (`anim_core.py`, `autocam2.py`, `qa_geo.py`, `scenes.py`, `sister_chars.py`, `roblox*.py`, `polyhaven.py`, `sf_fetch.py`) started from the third-party "kreelux roblox-story-shorts-claude-blender" guide bundle and was adapted here. Check that bundle's licence before making this repository public.
+The core Blender tooling (`anim_core.py`, `autocam2.py`, `qa_geo.py`, `scenes.py`, `sister_chars.py`, `roblox*.py`, `polyhaven.py`, `sf_fetch.py`) started from the "roblox-story-shorts-claude-blender" guide bundle that kreelux shared publicly, and was adapted and extended here. Thanks to kreelux.
+
+## Customising
+The characters in `base/Base.blend` use Roblox-style face decals and outfits. Swap in your own faces, characters and sets to make the films yours (see the skill's `references/staging.md`, Cast section).
