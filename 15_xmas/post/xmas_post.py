@@ -9,7 +9,7 @@ import json, os, re, subprocess, sys, wave, numpy as np
 from scipy.signal import butter, sosfilt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 SR = 48000; R = np.random.default_rng(41)
-src = open(os.path.join(os.path.expanduser("~"), "roblox-family-shorts", "engine", "audio_core.py"), encoding="utf8").read().splitlines()
+src = open(os.path.join((os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))), "vendor", "audio_core.py"), encoding="utf8").read().splitlines()
 G = dict(np=np, butter=butter, sosfilt=sosfilt, SR=SR, R=R); exec("\n".join(src[7:119]), G)
 t_, env, filt, sweep, thud, grains = G["t_"], G["env"], G["filt"], G["sweep"], G["thud"], G["grains"]
 NF = int(sys.argv[1]) if len(sys.argv) > 1 else 922

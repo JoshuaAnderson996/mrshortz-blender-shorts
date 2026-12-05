@@ -20,7 +20,7 @@ Props: PAW_W / PAW_H (to Max's hand) / PAW_G (Grandma's) / PAW_I  -> each: <name
 import bpy, bmesh, math, os, random
 from mathutils import Vector
 
-PTEX = os.path.expanduser("~/Documents/RobloxClaudeAnimation/13_paw/tex/")
+PTEX = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/13_paw/tex/"
 JX = -160.0
 
 

@@ -1,13 +1,14 @@
 """run_lucia.py: "In this town, everyone is trying to crack Lucia", headless.
-   blender -b --python 08_sister_blender/scripts/run_gremlin.py -- [qa_tag] [shot,shot,...] [--rebuild]
+   blender -b --python 08_sister_blender/scripts/run_lucia.py -- [qa_tag] [shot,shot,...] [--rebuild]
 builds world + whistle world + cast -> scenes_whistle.build_whistle() -> saves 16_lucia/Lucia.blend ->
 QA stills (start / middle / end of every shot, 25 %) to 16_lucia/frames/<qa_tag>/ + build.json."""
 import bpy, os, sys, json, time, traceback
-R = os.path.expanduser("~/Documents/RobloxClaudeAnimation/")
+R = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/"
 P = R + "08_sister_blender/scripts/"
 FR = R + "16_lucia/frames/"
 _BLENDPATH = R + "16_lucia/Lucia.blend"
 _SETPATH = R + "16_lucia/LuciaCast.blend"
+if not os.path.exists(_SETPATH) and os.path.exists(R + "base/Base.blend"): _SETPATH = R + "base/Base.blend"   # fresh clone: Base.blend = packed LuciaCast
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 TAG = argv[0] if argv else "qa1"
 ONLY = [int(x) for x in argv[1].split(",")] if len(argv) > 1 and argv[1] and argv[1][0].isdigit() else None

@@ -16,7 +16,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
 
-OUT = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/frames/qa_geo.json")
+OUT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/frames/qa_geo.json"
 SKIP_COLL = ("TREES", "LIB", "STREET_SOUTH", "PIGEON_A")
 _static_cache = {}
 

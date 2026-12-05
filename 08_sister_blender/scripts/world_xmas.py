@@ -16,7 +16,7 @@ Hand props: SOCKS, PRESENT_S (+ PRESENT_LID), MARKER, BOW_HEAD
 import bpy, bmesh, math, os, random
 from mathutils import Vector
 
-XTEX = os.path.expanduser("~/Documents/RobloxClaudeAnimation/15_xmas/tex/")
+XTEX = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/15_xmas/tex/"
 TREE_AT = (287.6, -9.6)
 BB_AT = (289.5, -9.35)          # big present (centre of its floor)
 BB_W, BB_H = 1.0, 0.95

@@ -19,7 +19,7 @@ Elbows, knees and the waist are soft-skinned over +-0.15 studs (loops added by b
 import bpy, bmesh, os, math
 from mathutils import Vector, Matrix
 
-ROOT = os.path.expanduser("~/Documents/RobloxClaudeAnimation")
+ROOT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
 MY = os.path.join(ROOT, "07_mychars")
 RIG_SCALE = 0.27
 

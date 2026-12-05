@@ -7,8 +7,14 @@
 - `key_vis` on an empty doesn't hide its children. Key every mesh descendant (`show()`/`hide_all()` do this).
 - **An object's parent can't be animated.** Set parenting once in init. When groups change hands (dog packs led by different walkers), give each group its own objects (PACK_M/L/S/J each own their pups).
 - Attach props to bones BEFORE the frame-1 park loop in init, or they get park keys and fly off.
-- A prop placed with two `place()` keys interpolates (Bezier) between them and drifts through the earlier shot. Add a holding key one frame before the change.
+- A prop placed with two `place()` keys interpolates (Bezier) between them and drifts through the earlier shot. Add a holding key one frame before the change. The template's `prop_at()` makes its placement key CONSTANT for this reason (Lucia's older copy doesn't).
+- Printed faces of props (signs, plaques) must be on local +Y: `yaw_to2(prop, camera)` points +Y at the camera. A plane with `rot=(90, 0, 180)` faces +Y and reads the right way round.
 - `matrix_world` read right after `frame_set` inside the build can be stale. Compute positions analytically, or use `evaluated_get`.
+
+## Setup and portability
+- Scripts find the project root themselves (`$MRSHORTZ_ROOT`, else two folders up from the script; Blender sets `__file__` for `--python` scripts and the exec'd files share it). Don't hardcode paths in new files.
+- Textures, faces and other images must be packed into the .blend (`image.pack()`) to survive on another PC; `tmat()` does it. Base.blend was saved with `bpy.ops.file.pack_all()`.
+- Base.blend holds every film's sets except 15_xmas's. The old films' run files open their own `*Cast.blend` (not in git), so only Lucia and new films rebuild on a fresh clone.
 
 ## Blender stability
 - Iterating `collection.all_objects` while hiding, keying or changing objects can crash with EXCEPTION_ACCESS_VIOLATION in `Collection_all_objects_next`. Always iterate over `list(c.all_objects)`.
@@ -42,4 +48,4 @@
 ## Process
 - Show the user the script before spending voice credits, and keep anything they ask to keep (names, catchphrases) word for word.
 - Never deliver without reading every QA contact sheet. The user has rejected videos over back-of-head shots.
-- After delivery, add a paragraph to the memory file `reference_kreelux_blender_pipeline.md` covering the premise, twist, files and any new gotchas. Copy gotchas that are generally useful into this file too.
+- After delivery, add the film to the README's films table and put any new, generally useful gotcha in this file.

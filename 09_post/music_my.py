@@ -4,7 +4,7 @@ import json, os, re, subprocess, wave, numpy as np
 from scipy.signal import butter, sosfilt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, "09_post")
 SR = 48000; R = np.random.default_rng(11)
-src = open(os.path.join(os.path.expanduser("~"), "roblox-family-shorts", "engine", "audio_core.py"), encoding="utf8").read().splitlines()
+src = open(os.path.join((os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))), "vendor", "audio_core.py"), encoding="utf8").read().splitlines()
 G = dict(np=np, butter=butter, sosfilt=sosfilt, SR=SR, R=R); exec("\n".join(src[7:119]), G)
 t_, env, filt, thud = G["t_"], G["env"], G["filt"], G["thud"]
 

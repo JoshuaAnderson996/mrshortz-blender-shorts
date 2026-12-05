@@ -1,6 +1,6 @@
 # Staging reference (scenes_<film>.py)
 
-The scenes file is `exec`'d after my_chars, the world files, anim_core, autocam2, scenes and scenes2, so everything below is already in globals. Copy `scenes_lucia.py` (the newest) and keep its helper block; only the shot functions and `<film>_init()` change.
+The scenes file is `exec`'d after my_chars, the world files, anim_core, autocam2, scenes and scenes2, so everything below is already in globals. `tools/new_film.py` writes it from `templates/scenes_film.py`: the shared helper block (taken from scenes_lucia.py), three example shots, `<film>_init()` and `build_<film>()`. Replace the example shots; the helpers and the build function rarely need changes. `scenes_lucia.py` is the full 34-shot example.
 
 ## Time and cuts
 - `F(t) = round(t*24) + 1` converts seconds (from `narration_words.json`) to frames. Shots are written in seconds.
@@ -14,7 +14,10 @@ The scenes file is `exec`'d after my_chars, the world files, anim_core, autocam2
 Recast freely per film (Lucia used Kid2 as Lucia, Bully as Jake, Kid1 as Leo, Kid3 as Sam, Coach as the mayor). Write the mapping in the scenes file's docstring.
 
 - Character height is about `4.75 * 0.27 * scale` m to the head top, i.e. ~1.2-1.5 m. `head_h(n)` gives it.
-- Faces: `set_face(rig, frame, "Name")`. Run files add more faces to every CAST entry (EXTRA list in run_*.py), e.g. Mischievous, Sly Guy Face, Daring, Super Happy Joy, Absolutely Shocked, Aghast, Nervous, Concerned, Skeptic, Smiling Girl, Crying, Laughing Fun Face, Awkward Grin, Joyous Surprise, Disbelief, Embarrassed, Mildly Irritated Face, Know It All Grin, Default Roblox Face.
+- Faces: `set_face(rig, frame, "Name")`. The faces live on each rig in Base.blend (`arm["faces"]`), so a name not in that list falls back to the rig's first face and prints `face not in list`. Nearly every rig has these 27:
+  Aghast, Absolutely Shocked, Awkward Grin, Cheerful Grin, Concerned, Crying, Daring, Default Roblox Face, Disbelief, Don't Wake Me Up, Embarrassed, Friendly Grin, Friendly Smile, Joyous Surprise, Know It All Grin, Laughing Fun Face, Meanie, Mildly Irritated Face, Mischievous, Nervous, Optimist, Sad, Sinister, Skeptic, Sly Guy Face, Smug, Super Happy Joy (a few rigs miss one or two: check `rig(n)["faces"]` if QA prints the warning).
+  Extras: `Smiling Girl` (Sister, Kid2), `Man Face` (Dad), `Drill Sergeant` (Coach, Sister), `Daring Beard` (Coach).
+  New faces or new characters need the character kit (glTF models + face PNGs exported by the separate three.js project) and a cast rebuild with my_chars, which isn't part of this repo.
 
 ## Placing people
 - `stage(t, {name: (x, y, z, yaw_deg)})` teleports the listed characters at `F(t)` and **parks everyone else** at OFF (0, 900, -50) in REST pose. Call it at the start of every shot.

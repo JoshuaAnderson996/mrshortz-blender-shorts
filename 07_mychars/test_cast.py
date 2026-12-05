@@ -1,6 +1,6 @@
 # blender -b --python 07_mychars/test_cast.py  -> builds my cast, checks pose axes numerically, renders lineup + pose sheet
 import bpy, os, math, sys
-ROOT = os.path.expanduser("~/Documents/RobloxClaudeAnimation"); S = os.path.join(ROOT, "08_sister_blender", "scripts")
+ROOT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))); S = os.path.join(ROOT, "08_sister_blender", "scripts")
 OUT = os.path.join(ROOT, "07_mychars", "check")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 exec(open(os.path.join(S, "my_chars.py")).read())

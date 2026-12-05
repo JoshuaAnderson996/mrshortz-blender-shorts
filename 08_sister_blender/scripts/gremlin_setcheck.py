@@ -2,7 +2,7 @@
    blender -b --python 08_sister_blender/scripts/gremlin_setcheck.py -- [--rebuild]"""
 import bpy, os, sys, math, time, traceback
 from mathutils import Vector
-R = os.path.expanduser("~/Documents/RobloxClaudeAnimation/")
+R = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/"
 P = R + "08_sister_blender/scripts/"
 D = R + "11_gremlin/frames/setcheck"; os.makedirs(D, exist_ok=True)
 SETP = R + "11_gremlin/GremlinCast.blend"

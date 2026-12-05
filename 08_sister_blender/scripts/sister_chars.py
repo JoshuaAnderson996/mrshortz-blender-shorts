@@ -10,7 +10,7 @@ MeshPart size) + Roblox HD face PNGs switched by arm["face"] (int) — use set_f
 import bpy, os, re, struct, json, urllib.request, time
 from mathutils import Vector, Matrix
 
-ROOT = os.path.expanduser("~/Documents/RobloxClaudeAnimation")
+ROOT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
 OLD = os.path.join(ROOT, "04_blender", "scripts")
 HERE = os.path.join(ROOT, "08_sister_blender", "scripts")
 RBX = os.path.join(ROOT, "04_blender", "assets", "roblox")

@@ -14,7 +14,7 @@ Geography
 import bpy, bmesh, math, os, random
 from mathutils import Vector
 
-CTEX = os.path.expanduser("~/Documents/RobloxClaudeAnimation/12_court/tex/")
+CTEX = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/12_court/tex/"
 NARR_SKIN = "#f2c9a0"
 
 

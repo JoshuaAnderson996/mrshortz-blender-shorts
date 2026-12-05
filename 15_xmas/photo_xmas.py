@@ -2,7 +2,7 @@
    blender -b 14_snow/SnowCast.blend --python 15_xmas/photo_xmas.py"""
 import bpy, math, os
 from mathutils import Vector
-R = os.path.expanduser("~/Documents/RobloxClaudeAnimation/")
+R = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))) + "/"
 OUT = R + "15_xmas/tex/"
 sc = bpy.context.scene
 for o in bpy.data.objects:

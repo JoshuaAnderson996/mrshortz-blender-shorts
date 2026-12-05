@@ -18,7 +18,7 @@ Geography
 import bpy, bmesh, math, os
 from mathutils import Vector
 
-GTEX = os.path.expanduser("~/Documents/RobloxClaudeAnimation/11_gremlin/tex/")
+GTEX = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/11_gremlin/tex/"
 X0 = -200.0
 GS = 0.72                      # gremlin scale -> ~0.5 m tall (knee-high to Dad)
 SKIN, BELLY, EARIN = "#8b9199", "#b4b9bf", "#d88c98"

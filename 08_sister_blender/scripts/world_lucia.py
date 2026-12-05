@@ -14,7 +14,7 @@ Props (all parked at 0,900,-50 until the scenes place them):
 import bpy, bmesh, math, os, random
 from mathutils import Vector
 
-LTEX = os.path.expanduser("~/Documents/RobloxClaudeAnimation/16_lucia/tex/")
+LTEX = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/16_lucia/tex/"
 LH = (10.5, -9.2)               # Lucia's house centre
 LDOOR = (10.5, -12.65)          # standing spot on her doorstep (lawn)
 OFF = (0, 900, -50)

@@ -3,7 +3,8 @@
     python 04_blender/scripts/make_voice.py [script.txt]
 
 1. Reads the API key from ../../.elevenlabs_key (never printed).
-2. Finds the voice named "Roger" in your ElevenLabs library and reads the whole script in ONE take
+   (Or skip ElevenLabs: put any TTS/recorded take at $VOICE_DIR/$VOICE_RAW first and it is used as-is.)
+2. Finds the voice named $VOICE_NAME (default "Roger") in your ElevenLabs library and reads the whole script in ONE take
    -> 03_audio/narration_raw.mp3   (skipped if it already exists; delete it to regenerate and spend credits again)
 3. Speed trick from templates/voice-settings.txt: 1.5x speed, +45% pitch -> 03_audio/narration.mp3
 4. faster-whisper word timestamps -> 03_audio/narration_words.json, and prints each sentence with its times.
@@ -32,12 +33,15 @@ def api(path, body=None):
     return r.read()
 
 
+VOICE_NAME = os.environ.get("VOICE_NAME", "Roger")   # any voice in your ElevenLabs library
+
+
 def roger_id():
     vs = json.loads(api("/v1/voices"))["voices"]
     for v in vs:
-        if v["name"].split(" - ")[0].strip().lower() == "roger":
+        if v["name"].split(" - ")[0].strip().lower() == VOICE_NAME.lower():
             return v["voice_id"], v["name"]
-    sys.exit("no voice named Roger in your ElevenLabs voices: " + ", ".join(v["name"] for v in vs[:30]))
+    sys.exit(f"no voice named {VOICE_NAME} in your ElevenLabs voices: " + ", ".join(v["name"] for v in vs[:30]))
 
 
 def tts(text):

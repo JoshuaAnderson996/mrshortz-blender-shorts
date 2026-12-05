@@ -1,5 +1,5 @@
 import bpy, os
-B = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender")
+B = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender"
 d = os.path.join(B, "frames", "final_v7")
 files = sorted(f for f in os.listdir(d) if f.startswith("f_") and f.endswith(".png"))
 sc = bpy.data.scenes.new("ENC")

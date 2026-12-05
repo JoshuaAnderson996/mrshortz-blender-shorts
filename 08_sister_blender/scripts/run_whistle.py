@@ -3,7 +3,7 @@
 builds world + whistle world + cast -> scenes_whistle.build_whistle() -> saves 10_whistle/Whistle.blend ->
 QA stills (start / middle / end of every shot, 25 %) to 10_whistle/frames/<qa_tag>/ + build.json."""
 import bpy, os, sys, json, time, traceback
-R = os.path.expanduser("~/Documents/RobloxClaudeAnimation/")
+R = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/"
 P = R + "08_sister_blender/scripts/"
 FR = R + "10_whistle/frames/"
 _BLENDPATH = R + "10_whistle/Whistle.blend"

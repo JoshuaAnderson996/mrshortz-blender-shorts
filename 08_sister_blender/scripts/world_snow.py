@@ -18,7 +18,7 @@ Props: SNOWMAN, JULY (banner), TRUCK (soup van), BOWL_S (soup bowl for a hand), 
 import bpy, bmesh, math, os, random
 from mathutils import Vector
 
-STEX = os.path.expanduser("~/Documents/RobloxClaudeAnimation/14_snow/tex/")
+STEX = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/14_snow/tex/"
 GC = Vector((0.0, -27.0, 20.0)); GR = 95.0
 LX = (3.5, -21.0)
 LTOP = 114.3

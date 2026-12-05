@@ -18,7 +18,7 @@ PIGEONB_ROOT/mesh_0. Lights: SUN + 2 area lights per interior.
 import bpy, bmesh, os, math
 from mathutils import Vector, Matrix
 
-ROOT = os.path.expanduser("~/Documents/RobloxClaudeAnimation")
+ROOT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
 MYD = os.path.join(ROOT, "07_mychars")
 TEX = os.path.join(MYD, "tex")
 PROPS = os.path.join(MYD, "props")

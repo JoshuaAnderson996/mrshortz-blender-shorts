@@ -2,7 +2,7 @@
    blender -b --python 08_sister_blender/scripts/court_setcheck.py -- [--rebuild]"""
 import bpy, os, sys, math, time, traceback
 from mathutils import Vector
-R = os.path.expanduser("~/Documents/RobloxClaudeAnimation/")
+R = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/"
 P = R + "08_sister_blender/scripts/"
 D = R + "12_court/frames/setcheck"; os.makedirs(D, exist_ok=True)
 SETP = R + "12_court/CourtCast.blend"

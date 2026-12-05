@@ -3,9 +3,9 @@
 builds world + cast -> runs the reference scenes2.build_all2() (with my_overrides) -> saves SisterMine.blend ->
 renders QA stills (start / middle / end of every shot, 25 %) to 08_sister_blender/frames/<qa_tag>/ + build.json."""
 import bpy, os, sys, json, time, traceback
-P = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/scripts/")
-FR = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/frames/")
-_BLENDPATH = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/SisterMine.blend")
+P = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/scripts/"
+FR = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/frames/"
+_BLENDPATH = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/SisterMine.blend"
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 TAG = argv[0] if argv else "qa_my1"
 ONLY = [int(x) for x in argv[1].split(",")] if len(argv) > 1 and argv[1] else None

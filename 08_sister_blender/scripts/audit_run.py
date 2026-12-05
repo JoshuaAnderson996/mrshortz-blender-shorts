@@ -1,6 +1,6 @@
 """build, then render every Nth frame at 25% fast settings into frames/<AUD_TAG>/f_####.png"""
 import bpy, os, json, time, traceback
-B = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/")
+B = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/"
 G = globals()
 TAG = G.get("AUD_TAG", "aud"); N = G.get("AUD_N", 6); FR = G.get("AUD_FRAMES", None)
 D = B + "frames/" + TAG; os.makedirs(D, exist_ok=True)

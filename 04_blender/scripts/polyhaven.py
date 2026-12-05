@@ -10,7 +10,7 @@ Files are cached in 04_blender/assets/ so re-running never re-downloads.
 """
 import bpy, json, os, urllib.request
 
-ROOT = os.path.expanduser("~/Documents/RobloxClaudeAnimation")
+ROOT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
 ASSETS = os.path.join(ROOT, "04_blender", "assets")
 UA = {"User-Agent": "RobloxClaudeAnimation/1.0 (personal project)"}
 

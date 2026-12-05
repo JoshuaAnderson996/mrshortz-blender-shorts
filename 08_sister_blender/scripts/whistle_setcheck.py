@@ -1,13 +1,13 @@
 import bpy, os, sys, math, traceback
 from mathutils import Vector
-P = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/scripts/")
-OUT = os.path.expanduser("~/Documents/RobloxClaudeAnimation/10_whistle/frames/setcheck/"); os.makedirs(OUT, exist_ok=True)
+P = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/scripts/"
+OUT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/10_whistle/frames/setcheck/"; os.makedirs(OUT, exist_ok=True)
 G = globals()
 try:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for f in ("my_chars.py", "world_my.py", "world_whistle.py", "anim_core.py"): exec(open(P + f).read(), G)
     build_world(); build_whistle_world()
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.expanduser("~/Documents/RobloxClaudeAnimation/10_whistle/WhistleSet.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=(os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/10_whistle/WhistleSet.blend")
     sc = bpy.context.scene
     cam = bpy.data.objects.new("TCAM", bpy.data.cameras.new("TCAM")); sc.collection.objects.link(cam); sc.camera = cam
     cam.data.clip_end = 2000

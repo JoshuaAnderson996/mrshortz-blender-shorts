@@ -11,7 +11,7 @@ Catalog subcategories (v2 search): Classic Shirts=55, Classic Pants=56, Hair=20 
 """
 import json, os, re, time, urllib.parse, urllib.request
 
-ROOT = os.path.expanduser("~/Documents/RobloxClaudeAnimation")
+ROOT = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
 DIR = os.path.join(ROOT, "04_blender", "assets", "roblox")
 H = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 KINDS = {"shirt": ("3", "55"), "pants": ("3", "56"), "hair": ("11", "20"), "tshirt": ("3", "57")}

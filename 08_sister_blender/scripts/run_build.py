@@ -1,8 +1,8 @@
 """run_build.py — rebuild timeline (scenes2) then render QA stills (start/mid/end of every shot) at 25 %.
 exec(open(.../run_build.py).read()) ; set QA_TAG beforehand (folder name)."""
 import bpy, os, json, time, traceback
-P = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/scripts/")
-FR = os.path.expanduser("~/Documents/RobloxClaudeAnimation/08_sister_blender/frames/")
+P = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/scripts/"
+FR = (os.environ.get("MRSHORTZ_ROOT") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))) + "/08_sister_blender/frames/"
 G = globals()
 for f in ("sister_chars.py", "anim_core.py", "autocam2.py", "scenes.py", "scenes2.py"):
     exec(open(P + f).read(), G)
