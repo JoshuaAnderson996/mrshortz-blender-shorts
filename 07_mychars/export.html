@@ -1,0 +1,46 @@
+<!doctype html><style>@font-face{font-family:RFCap;src:url(/font.ttf)}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+try {
+await document.fonts.load('40px RFCap');
+const kit = await import('/engine/kit.js'); const { Char, faceTex, canvasTex, box, grp, cyl, mesh, mat } = kit;
+const { buildCast } = await import('/engine/cast.js'); const { buildCast2 } = await import('/engine/cast2.js');
+const scene = new THREE.Scene(); const K = buildCast(scene); buildCast2(scene, K);
+const em = d => canvasTex(380, 392, d);
+const mk = (n, o) => { const c = new Char(o); scene.add(c.root); K[n] = c; return c; };
+// new cast members in the same kit style
+const gma = mk('gma', { skin: '#f6c79a', shirt: '#b0629a', pants: '#5d5470', shoe: '#7a4a3a', hair: 'buns', hairC: '#d8d8de', browC: '#a0a0a8', scale: .95, sleeve: 'long', face: { lash: 1 }, seed: .33,
+  front: em((x, w) => { x.fillStyle = '#f4e9d8'; for (const y of [60, 160, 260]) { x.beginPath(); x.arc(w / 2, y, 18, 0, 7); x.fill(); } }) });
+for (const s of [-1, 1]) gma.headIn.add(mesh(new THREE.TorusGeometry(.2, .035, 8, 28), mat('#8a6a3a'), s * .23, .72, .7)); gma.headIn.add(box(.14, .05, .06, '#8a6a3a', 0, .74, .74));
+const fireF = em((x, w) => { x.fillStyle = '#e8ff5a'; x.fillRect(0, 250, w, 40); x.fillStyle = '#d8d8d8'; x.fillRect(0, 290, w, 14); x.fillStyle = '#e8ff5a'; x.fillRect(150, 0, 30, 250); x.fillRect(200, 0, 30, 250); });
+const helmet = c => { const g = grp(cyl(.84, .9, .5, c, 0, 1.2, -.02), (() => { const b = cyl(1.12, 1.12, .08, c, 0, 1.0, -.12); b.scale.z = 1.15; return b; })(), box(.4, .45, .1, '#ffd34d', 0, 1.25, .86, .04)); return g; };
+for (const [n, skin] of [['fire1', '#e0a877'], ['fire2', '#6f4427']]) { const c = mk(n, { skin, shirt: '#3b3f46', pants: '#3b3f46', shoe: '#111', hair: 'none', hairC: '#1a1210', browC: '#2a1a10', scale: 1, sleeve: 'long', front: fireF, seed: n === 'fire1' ? .44 : .66, face: { stache: n === 'fire1' ? 1 : 0 } }); c.headIn.add(helmet('#d8342c')); }
+// kreelux role -> kit character + the kreelux face names it uses -> kit expression
+const ROLES = { Sister: 'k2', Narrator: 'kid', Dad: 'dad', Teacher: 'prin', Bully: 'bully', Coach: 'coach', Robber: 'rob0', Cashier: 'cash', Grandma: 'gma', Fire1: 'fire1', Fire2: 'fire2', Kid1: 'k0', Kid2: 'k7', Kid3: 'k5', Brother: 'bro' };
+const EXPRS = ['smile','grin','smug','shock','flat','tired','sleep','blink','angry','yell','cry','serious','seriousTalk','talk','worried','worriedTalk','angryTalk','oneeye','chew','happy','sus','gritted','mega','sparkle','proudcry','evil','dead','megayell','sad'];
+const FACEMAP = window.MAP || {};
+const out = [];
+const exp = new GLTFExporter();
+for (const [role, key] of Object.entries(ROLES)) {
+  const c = K[key]; c.set(0, 0, 0, { al: [0, 0], ar: [0, 0] }, 'smile', 0); c.root.scale.setScalar(1);
+  for (const k in c.acc) c.acc[k].visible = false; c.hairG.visible = true;
+  c.torso.name = 'P_Torso'; c.head.name = 'P_Head'; c.armL.name = 'P_LeftArm'; c.armR.name = 'P_RightArm'; c.legL.name = 'P_LeftLeg'; c.legR.name = 'P_RightLeg';
+  c.headIn.traverse(o => { if (o.isMesh && o.material === c.faceM) { o.name = 'FACE'; o.material.name = 'FACEMAT'; } });
+  if (!c._acc) { c._acc = 1; c.hairG.name = 'ACC_Hair'; const kids = c.headIn.children, i = kids.indexOf(c.hairG), extra = kids.slice(i + 1).filter(o => !Object.values(c.acc).includes(o) && o !== c.paci);
+    if (extra.length) { const g = new THREE.Group(); g.name = 'ACC_Extra'; extra.forEach(o => g.add(o)); c.headIn.add(g); } }
+  c.root.updateMatrixWorld(true);
+  const ab = await exp.parseAsync(c.root, { binary: true, onlyVisible: true });
+  const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(new Blob([ab])); }); await window.save(`glb/${role}.glb`, b64);
+  c.root.visible = false;
+  const X = c.X;
+  const exprs = FACEMAP[role] ? FACEMAP[role] : Object.fromEntries(EXPRS.map(e => [e, e]));
+  for (const [fname, e] of Object.entries(exprs)) {
+    const t = faceTex(e, X); await window.save(`faces/${role}/${fname}.png`, t.image.toDataURL('image/png').split(',')[1]);
+  }
+  out.push(role);
+}
+window.done = out.join(',');
+} catch (e) { window.failed = String(e) + e.stack; }
+</script>

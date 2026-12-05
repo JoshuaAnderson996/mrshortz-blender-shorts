@@ -1,0 +1,13 @@
+PASS  R arm X+90 raises forward (+Y): (0.48, 0.51, 1.15)
+PASS  R arm Z-80 goes out to the right (+X): 0.98
+PASS  L arm Z+80 goes out to the left (-X): -0.98
+PASS  R elbow X+90 bends forearm forward: 0.32
+PASS  torso X+25 leans forward: 0.29
+PASS  head X+30 looks down: (-0.0, 0.87, -0.5)
+PASS  head Z turns (stays level): (-0.64, 0.77, -0.0)
+PASS  head Y tilts sideways: (-0.34, 0.0, 0.94)
+PASS  rest facing +Y: (-0.0, 1.0, -0.0)
+PASS  leg X+60 swings forward: 0.55
+PASS  knee -90 drops shin down (sit): (0.64, 0.32)
+PASS  Master loc z+ lifts body: 0.038
+PASS  thigh-bottom per unit scale ~= THIGH 0.403: 0.405

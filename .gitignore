@@ -1,0 +1,35 @@
+# secrets (read from these files by make_voice.py / sf_fetch.py)
+.elevenlabs_key
+.sketchfab_token
+*.key
+*.token
+.env
+
+# heavy / generated / third-party assets
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.fbx
+*.png
+*.jpg
+*.jpeg
+*.wav
+*.mp3
+*.mp4
+*.npy
+*.ttf
+*.otf
+*.log
+*.bak
+*.qa1.bak
+**/frames/
+**/tex/
+07_mychars/faces/
+07_mychars/glb/
+07_mychars/props/
+07_mychars/check/*.png
+__pycache__/
+*.pyc
+# the packaged skill is a build artefact of skills/blender-roblox-story-shorts
+*.skill

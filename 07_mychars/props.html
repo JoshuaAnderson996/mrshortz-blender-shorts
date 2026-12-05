@@ -1,0 +1,24 @@
+<!doctype html><style>@font-face{font-family:RFCap;src:url(/font.ttf)}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+try {
+await document.fonts.load('40px RFCap');
+const W = await import('/engine/world.js'), W2 = await import('/engine/world2.js');
+const P = {
+  house_red: W.house(0, 0, 0, '#e9746a', '#7a3b34'), house_yel: W.house(0, 0, 0, '#f3c95b', '#8a5a2a'), house_blu: W.house(0, 0, 0, '#7fb7e8', '#37527d'),
+  house_grn: W.house(0, 0, 0, '#a3d68b', '#3d6b45'), house_pur: W.house(0, 0, 0, '#d59be0', '#5f3f73'),
+  tree: W.tree(0, 0, 1), bush: W.bush(0, 0, 1), lamp: W.lamp(0, 0, false), moneybag: W.moneyBag(), pigeon: W2.pigeon(), couch: W2.couchM(),
+  car_red: W2.car('#d8342c'), car_blu: W2.car('#2f7fd0'), bus: W.bus(), cereal: W.cerealBox(), bowl: W.bowl(),
+};
+const exp = new GLTFExporter();
+for (const [n, g] of Object.entries(P)) {
+  g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.visible = true; g.updateMatrixWorld(true);
+  const ab = await exp.parseAsync(g, { binary: true, onlyVisible: true });
+  const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(new Blob([ab])); });
+  await window.save(`props/${n}.glb`, b64);
+}
+window.done = Object.keys(P).join(',');
+} catch (e) { window.failed = String(e) + e.stack; }
+</script>
