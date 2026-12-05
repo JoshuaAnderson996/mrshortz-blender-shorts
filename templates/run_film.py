@@ -23,7 +23,7 @@ WORLDS = ["my_chars.py", "world_my.py", "world_whistle.py", "world_gremlin.py", 
 try:
     cached = os.path.exists(_SETPATH) and "--rebuild" not in argv
     if not cached and not os.path.exists(_BASE):
-        raise SystemExit("base/Base.blend is missing: download it from the repo's GitHub Release (see setup/SETUP.md)")
+        raise SystemExit("base/Base.blend is missing: it comes with the repo (git pull / re-clone, see setup/SETUP.md)")
     bpy.ops.wm.open_mainfile(filepath=_SETPATH if cached else _BASE)
     for f in WORLDS:
         exec(open(P + f, encoding="utf8").read(), G)

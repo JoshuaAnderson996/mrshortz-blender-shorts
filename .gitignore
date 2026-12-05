@@ -8,6 +8,7 @@
 # heavy / generated / third-party assets
 *.blend
 *.blend1
+!base/Base.blend
 *.glb
 *.gltf
 *.fbx

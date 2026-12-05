@@ -37,7 +37,7 @@ for mod, pip in (("numpy", "numpy"), ("scipy", "scipy"), ("PIL", "pillow"), ("fa
 # starter scene + vendored audio
 bb = os.path.join(ROOT, "base", "Base.blend")
 line(os.path.exists(bb) and os.path.getsize(bb) > 10_000_000, "base/Base.blend (starter street + cast, ~21 MB)",
-     "download Base.blend from the repo's GitHub Releases page into base/ (see setup/SETUP.md)")
+     "it comes with the repo: run `git pull`, or re-clone (see setup/SETUP.md)")
 line(os.path.exists(os.path.join(ROOT, "vendor", "audio_core.py")), "vendor/audio_core.py")
 # caption font
 fonts = [os.path.join(ROOT, "09_post", "fonts", "seguibl.ttf"), os.path.join(ROOT, "fonts", "seguibl.ttf"), r"C:\Windows\Fonts\seguibl.ttf"]

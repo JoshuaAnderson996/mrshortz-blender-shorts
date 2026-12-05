@@ -18,7 +18,7 @@ cd mrshortz-blender-shorts
 ```
 The repo is private, so you need to be added as a collaborator first.
 
-Then download **Base.blend** from the repo's **Releases** page (the `base-v1` release, about 21 MB) and put it at `base/Base.blend`. It holds the street, all 15 rigged characters with their faces, and the earlier films' props, with every texture packed. Git doesn't store it because .blend files are large binaries.
+The clone includes the starter scene `base/Base.blend` (about 21 MB). It holds the street, all 15 rigged characters with their faces, and the earlier films' props, with every texture packed.
 
 ## 3. Install the skill
 Copy the skill folder into Claude Code's skills folder:
@@ -26,7 +26,7 @@ Copy the skill folder into Claude Code's skills folder:
 # Windows (Git Bash) / macOS / Linux
 mkdir -p ~/.claude/skills && cp -r skills/blender-roblox-story-shorts ~/.claude/skills/
 ```
-Or install the packaged `blender-roblox-story-shorts.skill` file attached to the same release.
+Or, in the Claude desktop app, install a packaged `.skill` file if someone sent you one.
 
 ## 4. Check everything
 ```bash

@@ -24,7 +24,7 @@ Then run `python setup/check_setup.py` from `R`. It checks:
 - numpy, scipy, pillow and faster-whisper
 - the starter scene `base/Base.blend`, the caption font and the optional API keys
 
-Fix every MISSING line before going further. `base/Base.blend` is a ~21 MB download from the repo's GitHub Release, not a git file.
+Fix every MISSING line before going further. `base/Base.blend` (~21 MB) comes with the repo; if it's missing, `git pull`.
 
 In the commands below, `B` is the Blender executable the checker found. On Windows use the **Bash** tool (Git Bash) and start each command with `cd "<R>"`. Every script finds the root by itself, so no paths need editing.
 
