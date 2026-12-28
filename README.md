@@ -23,6 +23,7 @@ The full workflow, rules and gotchas are in the Claude skill at [`skills/blender
 
 ```bash
 python tools/new_film.py 17 robot "In this town, every robot is BANNED... except mine"   # scaffold from templates/
+python tools/idea_check.py "every robot is banned except mine"                          # already done to death?
 # write 17_robot/script.txt, then check it before paying for a voice
 python tools/story_check.py 17_robot/script.txt
 # make the voice -> 17_robot/audio/narration.mp3 + narration_words.json
@@ -37,6 +38,7 @@ python 17_robot/post/robot_post.py <nframes> && bash 17_robot/post/final_robot.s
 | Folder | What |
 |---|---|
 | `templates/` | the files `tools/new_film.py` copies for a new film (run, world, scenes, textures, post, encode) |
+| `tools/idea_check.py` | searches YouTube for a rule and shows how many people have made it and what they got |
 | `tools/story_check.py` | checks a script's length, pace, opening and repeats before you spend on a voice |
 | `tools/channel_check.py` | shows each upload against the channel's normal, from YouTube's public feed (no key) |
 | `setup/` | `SETUP.md` and `check_setup.py` |

@@ -24,7 +24,7 @@ HOOK = set("""never don't can't cannot mustn't illegal banned forbidden nobody w
 shadows die dies died dead death kill kills killed eat eats eaten bite bites take takes taken steal steals stole gone vanish vanishes vanished
 disappear disappears disappeared missing lost trapped locked chase chases chased hunt hunts hunted scream screams screamed blood teeth claws
 danger dangerous curse cursed punish punished arrested jail alone run hide""".split())
-CATCH = ["except me", "except for me", "but me", "only i", "only my", "only me", "the catch", "my fault", "not allowed", "aren't allowed",
+CATCH = ["except", "but me", "only i", "only my", "only me", "the catch", "my fault", "not allowed", "aren't allowed",
          "isn't allowed", "you're out", "against the law", "has to", "have to"]
 ME = {"i", "me", "my", "i'm", "i've", "i'd", "i'll", "mine", "we", "us", "our"}
 STOP = set("""the a an and or of to in it is was he she his her hers him they them their you your at on for with that this but so then had
@@ -107,7 +107,7 @@ def main():
         print(f'    - The last line is "{sents[-1]}" ' + ("Does it leave a question people will argue about?" if o.format == "growth"
               else "Did an earlier shot plant it, and is it still a surprise?"))
         print("    - What does the narrator lose if the rule is broken? Say it in one sentence.")
-        print("    - Has this rule already been done to death this month? (search it, sort by upload date)")
+        print("    - Has this rule already been done to death? Run tools/idea_check.py on it.")
     print("\nThis counts words. It can't tell you whether the idea is good, and it doesn't predict views.")
 
 

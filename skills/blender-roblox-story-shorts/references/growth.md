@@ -13,7 +13,15 @@ A film takes hours, so spend 10 minutes here first. Write down **5 ideas**, then
 3. **One picture says it with the sound off.** Someone who has never seen the channel can see what is strange or dangerous.
 4. **Something to repeat:** a sound, a word or a count that comes back 4 or more times and can be copied in a comment ("clap, clap, clap").
 5. **A question left over.** People finish the video and disagree about what happened.
-6. **Not a late copy.** Search the rule on YouTube and TikTok, newest first. If the original is weeks old and the newest copies sit under a few thousand views, the wave has passed. A wave is worth joining only while uploads from the last 3 days still do well, and only with your own twist.
+6. **Not already everywhere.** Run it through the checker:
+   ```bash
+   python tools/idea_check.py "every family sets one extra chair at dinner"
+   ```
+   CROWDED means change the rule itself, not just the ending. It reads one page of YouTube results, so also look on TikTok.
+
+**Why line 6 matters most.** On 28 December 2026 an AI made up 12 fresh "In this town" rules, and 8 of them came back CROWDED. We then pooled 154 look-alike Shorts from 12 common rules: the **median was about 1,400 views**, about half sat between 900 and 2,000, and 1 in 10 passed 10,000. So expect the common result from a common idea, however well it is made. An AI asked for ideas gives everyone the same ones, so start from something the user has lived, seen or been scared of, then check it.
+
+A wave is worth joining only while uploads from the last 3 days still do well, and only with a rule of your own.
 
 Use an existing set when two ideas are equal: a follow-up on a built set costs a fraction of a new one.
 
@@ -81,14 +89,15 @@ This gives views against the channel's own normal. Then open YouTube Studio > An
 
 ## 5. Worked example (a draft, not made yet)
 
-*In this town, you NEVER whistle back.* 233 words, about 71 s. It passes every line of `story_check.py --format growth`, which says the shape is right and nothing about views.
+*In this town, there's a boy in EVERY window... except mine.* 234 words, about 71 s. On 28 December 2026 idea_check.py found almost nothing like it, and the script passes story_check.py. That says the idea is unused and the shape is right, not that it will do well.
 
-> In this town, when you hear the whistle at night, you never whistle back. My little brother did. Just once. Three notes. Dad turned off every light. Mom locked every window. Nobody would tell me why. The next night, it whistled again. Three notes. From the end of our street. The night after that, three notes. From our mailbox. So I asked Mrs. Parker what happens when it reaches your door. She showed me an old photo. Her, her husband, and a boy in a red cap. I said, "Who's that?" She looked at it for a long time. "I don't know," she said. "But there's a red cap in my hall." It doesn't just take you. It takes you out of everybody's head. I wasn't going to forget my brother. So that night, I sat on the porch, all alone, in the dark. Three notes. Right behind our gate. My legs were shaking. And I whistled back. Everything went quiet. Then it whistled again. Not from the gate. From upstairs. I ran. My brother was sitting on his bed, smiling. The window was wide open. "It's okay," he said. "It's gone now." I hugged him so hard. In the morning, Mom made pancakes. Three plates. I said, "Mom, where's mine?" She looked at me. Then she looked at Dad. "Who's that?" And my little brother smiled at me, and whistled. Three notes.
+> In this town, there's a boy in every window. Except mine. It's always the same boy. Blue pajamas. Messy hair. He doesn't live in any of the houses. On Monday night, he held up one hand. Twelve houses. Twelve boys. Five fingers. I asked Dad who he was. Dad closed the curtain. "Never go out there." On Tuesday, four fingers. The Parkers packed their car and left. They didn't even shut the door. He was still in their window. On Wednesday, three fingers. My little sister waved at him. All twelve of him waved back. On Thursday, two fingers. He wasn't looking at us anymore. He was looking at our front door. On Friday, one finger. And he was pointing it at me. His mouth was moving. Twelve windows, the same word. I couldn't hear it. So I did the one thing Dad told me not to. I went out there. I stood in the middle of the road, and I looked up. Every window was empty. No fingers. No boy. I laughed. It was over. I turned around to tell Dad. And there was a boy in my window. He had my hair. He had my pajamas. He had my face. I ran to the door and knocked. Nobody came. Then the lights went on, all down the street. Twelve windows. Twelve of me. And they all held up one hand. Five fingers.
 
-- **Rule and catch:** never whistle back; "My little brother did."
-- **Repeats:** three notes, always the same three, nearer each time. Compose them once and use them as the sound effect, the score's motif and the last sound of the video.
-- **Frame 1:** a boy's face at a dark window and, under the far street lamp, a very tall thin shape. Never show it any closer.
-- **Planted early, paid off late:** "Who's that?" is first said about the stranger's boy, then about the narrator.
-- **Left open:** what is sitting in the brother's place, and who is telling this story if nobody remembers them?
-- **Comment to pin:** "Would you have whistled back?"
-- **Sets:** the street, the home porch and a kitchen are already built; the brother's bedroom is the main new one.
+- **Rule and catch:** a boy in every window; "Except mine."
+- **Repeats:** the count of fingers, and one short sound for each finger. Use the same sound for the last shot.
+- **Frame 1:** a dark street of lit windows with the same boy in all of them, and the narrator small in front. It works with the sound off.
+- **Turn:** the narrator breaks the one rule Dad gave them, for a reason the viewer shares: they want to hear the word.
+- **Planted early, paid off late:** "Except mine", the pajamas and five fingers all come back in the last ten seconds, and the end runs straight into the start.
+- **Left open:** what was the word, and did the first boy get out?
+- **Comment to pin:** "What was he trying to say?"
+- **Cost:** the street and houses exist, and the boy is one character placed in many windows. The windows need a lit, see-through version.

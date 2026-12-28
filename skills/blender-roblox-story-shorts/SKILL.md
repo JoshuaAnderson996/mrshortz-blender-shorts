@@ -60,7 +60,7 @@ The house format above is the default. There is also a **growth format** (62-85 
 ## Workflow
 
 ### 1. Idea, story and script (~180-200 words, 40-48 s)
-**Test the idea first.** Read parts 1 and 2 of [references/growth.md](references/growth.md), offer the user 5 ideas that pass its list, and let them pick. The set and the animation cost far more than the idea, so this is the cheapest place to fix a weak film.
+**Test the idea first.** Read parts 1 and 2 of [references/growth.md](references/growth.md), run `python tools/idea_check.py "<the rule>"` on every idea, offer the user 5 that aren't CROWDED and pass the list, and let them pick. If the user brings a rule that comes back CROWDED, show them the numbers before building it. The set and the animation cost far more than the idea, so this is the cheapest place to fix a weak film.
 
 For the house format, write short declarative sentences in this order:
 - the rule

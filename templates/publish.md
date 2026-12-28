@@ -9,7 +9,7 @@ How to fill this in: skills/blender-roblox-story-shorts/references/growth.md
 - Frame 1, sound off, shows:
 - What repeats:
 - The question left at the end:
-- Already done? (newest copies and their views):
+- Already done? (what tools/idea_check.py said):
 
 ## Upload
 - Title (read it letter by letter):

@@ -44,7 +44,8 @@ def main():
         print("wrote", os.path.relpath(dst, ROOT))
     print(f"""
 next:
-  1. fill in "Before building" in {nn}_{film}/publish.md, write script.txt (first words "In this town,"), then
+  1. python tools/idea_check.py "{rest}"        (CROWDED? change the rule before going on)
+     fill in "Before building" in {nn}_{film}/publish.md, write script.txt (first words "In this town,"), then
      python tools/story_check.py {nn}_{film}/script.txt        (add --format growth for the 62-85 s test format)
   2. voice -> {nn}_{film}/audio/narration.mp3 + narration_words.json   (see the skill, step 2)
   3. python {nn}_{film}/tex_{film}.py
