@@ -14,7 +14,7 @@ import argparse, json, math, re, statistics, sys, time, urllib.error, urllib.par
 CROWDED, SOME = 8, 3      # this many similar titles on the first page
 STOP = set("""in this town the a an and or of to at on is are was it its it's every everyone everybody nobody never always must you your
 one my me i we our has have had not no can can't don't for from with that there when if do does sets set gets get makes make world
-shorts short roblox story animation part but except who what why how all any so up out""".split())
+there's mine ours shorts short roblox story animation part but except who what why how all any so up out""".split())
 UNIT = {"s": "second", "m": "minute", "min": "minute", "h": "hour", "d": "day", "w": "week", "mo": "month", "y": "year"}
 AGE = {"second": 0, "minute": 0, "hour": 1 / 24, "day": 1, "week": 7, "month": 30, "year": 365}
 
