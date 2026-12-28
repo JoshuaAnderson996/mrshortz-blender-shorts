@@ -3,7 +3,7 @@
     python tools/new_film.py 17 robot "In this town, every robot is BANNED... except mine"
 
 Creates
-  17_robot/script.txt, 17_robot/tex_robot.py, 17_robot/audio/, 17_robot/post/robot_post.py, 17_robot/post/final_robot.sh
+  17_robot/script.txt, 17_robot/publish.md, 17_robot/tex_robot.py, 17_robot/audio/, 17_robot/post/robot_post.py, 17_robot/post/final_robot.sh
   08_sister_blender/scripts/world_robot.py, scenes_robot.py, run_robot.py
 Never overwrites an existing file. Then: write the script, make the voice, and run
   blender -b --python 08_sister_blender/scripts/run_robot.py -- qa1
@@ -26,6 +26,7 @@ def main():
     S = os.path.join(ROOT, "08_sister_blender", "scripts")
     FD = os.path.join(ROOT, f"{nn}_{film}")
     plan = [("script.txt", os.path.join(FD, "script.txt")),
+            ("publish.md", os.path.join(FD, "publish.md")),
             ("tex_film.py", os.path.join(FD, f"tex_{film}.py")),
             ("post_film.py", os.path.join(FD, "post", f"{film}_post.py")),
             ("final_film.sh", os.path.join(FD, "post", f"final_{film}.sh")),
@@ -43,7 +44,8 @@ def main():
         print("wrote", os.path.relpath(dst, ROOT))
     print(f"""
 next:
-  1. write {nn}_{film}/script.txt (~180-200 words, first words "In this town,")
+  1. fill in "Before building" in {nn}_{film}/publish.md, write script.txt (first words "In this town,"), then
+     python tools/story_check.py {nn}_{film}/script.txt        (add --format growth for the 62-85 s test format)
   2. voice -> {nn}_{film}/audio/narration.mp3 + narration_words.json   (see the skill, step 2)
   3. python {nn}_{film}/tex_{film}.py
   4. blender -b --python 08_sister_blender/scripts/run_{film}.py -- qa1 "" --rebuild

@@ -23,7 +23,9 @@ The full workflow, rules and gotchas are in the Claude skill at [`skills/blender
 
 ```bash
 python tools/new_film.py 17 robot "In this town, every robot is BANNED... except mine"   # scaffold from templates/
-# write 17_robot/script.txt, make the voice -> 17_robot/audio/narration.mp3 + narration_words.json
+# write 17_robot/script.txt, then check it before paying for a voice
+python tools/story_check.py 17_robot/script.txt
+# make the voice -> 17_robot/audio/narration.mp3 + narration_words.json
 B="/c/Program Files/Blender Foundation/Blender 5.1/blender.exe"
 python 17_robot/tex_robot.py
 "$B" -b --python 08_sister_blender/scripts/run_robot.py -- qa1 "" --rebuild   # build + QA stills
@@ -35,9 +37,14 @@ python 17_robot/post/robot_post.py <nframes> && bash 17_robot/post/final_robot.s
 | Folder | What |
 |---|---|
 | `templates/` | the files `tools/new_film.py` copies for a new film (run, world, scenes, textures, post, encode) |
+| `tools/story_check.py` | checks a script's length, pace, opening and repeats before you spend on a voice |
+| `tools/channel_check.py` | shows each upload against the channel's normal, from YouTube's public feed (no key) |
 | `setup/` | `SETUP.md` and `check_setup.py` |
 | `base/` | `Base.blend`, the starter scene (street + 15 rigged characters + props, all textures packed) |
 | `vendor/audio_core.py` | SFX building blocks the post scripts exec |
+
+## Getting views
+Picking ideas, the longer test format, the publishing checklist and the 48-hour review are in [`growth.md`](skills/blender-roblox-story-shorts/references/growth.md). Each new film gets a `publish.md` to fill in.
 
 ## Not in this repo (on purpose)
 - **Binary and generated files:** `.blend` scenes (except the starter `base/Base.blend`), renders, audio, character `.glb` models and face PNGs, and textures (the `tex_*.py` scripts regenerate them). Also fonts: Segoe UI Black is a Windows system font, and the encode scripts copy it from `C:/Windows/Fonts`.

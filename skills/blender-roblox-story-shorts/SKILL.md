@@ -1,7 +1,7 @@
 ---
 name: blender-roblox-story-shorts
 description: >-
-  Make a complete ~40-48 s vertical "In this town..." Roblox-style story Short with the MrShortz Blender pipeline (the mrshortz-blender-shorts repo: blocky Roblox-style characters on a suburban street, rendered in Blender EEVEE). Covers every step: setting up a new PC, an original story with a twist, a fast sped-up narrator, textures, the set (world_X.py), shot-by-shot staging timed to word timings (scenes_X.py), QA contact sheets, the final render, a tone-matched score with spot SFX and yellow key-word captions at -14 LUFS, and the finished MP4. Use it whenever the user asks for a new MrShortz or "In this town" video, a Roblox-style story short in Blender, a remake of a viral Roblox short, "another one like the Lucia/Christmas/snow globe video", to set up or check this pipeline, or to fix, re-render, re-score or re-caption one of these films. Use it even when the user only pastes a YouTube Shorts link or names a premise, and even without the words "Blender" or "skill". Not for three.js or Roblox Studio shorts.
+  Make a complete ~40-48 s vertical "In this town..." Roblox-style story Short with the MrShortz Blender pipeline (the mrshortz-blender-shorts repo, Blender EEVEE). Covers every step: setting up a new PC, an original story with a twist, a fast sped-up narrator, textures, the set, shot-by-shot staging timed to word timings, QA contact sheets, the final render, a tone-matched score with spot SFX and yellow key-word captions at -14 LUFS, the finished MP4, plus picking ideas, publishing and reviewing results. Use it whenever the user asks for a new MrShortz or "In this town" video, a Roblox-style story short in Blender, a remake of a viral Roblox short, "another one like the Lucia/Christmas/snow globe video", to set up or check this pipeline, to fix, re-render, re-score or re-caption one of these films, or to work out why a video got few views. Use it even when the user only pastes a YouTube Shorts link or names a premise, and even without the words "Blender" or "skill". Not for three.js or Roblox Studio shorts.
 ---
 
 # Blender Roblox story Shorts (MrShortz pipeline)
@@ -54,10 +54,15 @@ These rules come from the channel's owner, and each one came from a rejection or
 7. **Captions:** one word at a time in white Segoe UI Black, key nouns in yellow, the last 3 words in caps, in the lower-middle of the frame.
 8. **Loudness is -14 LUFS.**
 
+### Two formats
+The house format above is the default. There is also a **growth format** (62-85 s, slower voice, one mystery, open ending) that tests what bigger channels in this niche do. It bends rules 2 and 4, so use it only when the user asks for it or agrees to it. [references/growth.md](references/growth.md) has both side by side.
+
 ## Workflow
 
-### 1. Story and script (~180-200 words, 40-48 s)
-Write short declarative sentences in this order:
+### 1. Idea, story and script (~180-200 words, 40-48 s)
+**Test the idea first.** Read parts 1 and 2 of [references/growth.md](references/growth.md), offer the user 5 ideas that pass its list, and let them pick. The set and the animation cost far more than the idea, so this is the cheapest place to fix a weak film.
+
+For the house format, write short declarative sentences in this order:
 - the rule
 - 3-4 escalating gags
 - a turn
@@ -70,10 +75,14 @@ Plan one shot per sentence, about 30-40 shots. **Show the user the script before
 python tools/new_film.py NN <film> "In this town, ... TITLE"
 ```
 This writes these files:
-- `NN_<film>/` with script.txt, tex_<film>.py, post/<film>_post.py and post/final_<film>.sh
+- `NN_<film>/` with script.txt, publish.md, tex_<film>.py, post/<film>_post.py and post/final_<film>.sh
 - `08_sister_blender/scripts/` world_<film>.py, scenes_<film>.py and run_<film>.py
 
-It never overwrites anything. Put the script in `NN_<film>/script.txt`.
+It never overwrites anything. Put the script in `NN_<film>/script.txt`, fill in "Before building" in `NN_<film>/publish.md`, and check the script before paying for a voice:
+```bash
+python tools/story_check.py NN_<film>/script.txt        # add --format growth for the growth format
+```
+It flags slips such as a late narrator or nothing that repeats. It doesn't predict views.
 
 ### 2. Voice → `NN_<film>/audio/narration.mp3` + `narration_words.json`
 Get one clean take of the whole script into `NN_<film>/audio/narration_raw.wav` (or .mp3). Use whichever option the user has:
@@ -86,6 +95,8 @@ Then speed it up and get the word timings:
 VOICE_DIR=NN_<film>/audio VOICE_RAW=narration_raw.wav VOICE_SPEED=1.6 VOICE_MAXPAUSE=0.35 \
   python 04_blender/scripts/make_voice.py NN_<film>/script.txt
 ```
+For the growth format use `VOICE_SPEED=1.3` and a slightly longer `VOICE_MAXPAUSE=0.5`, then check the pace with story_check.py.
+
 This writes `narration.mp3` and `narration_words.json`: a list of `[word, start, end]` in seconds. **Every shot is timed to these numbers.** Print them compactly (`f"{i}:{a:.2f}:{w}"`) and plan cuts on sentence starts. If the script changes, regenerate the voice, because the old timings break every shot.
 
 ### 3. Textures (`NN_<film>/tex_<film>.py`)
@@ -106,6 +117,8 @@ The template has the shared helpers plus three example shots. Replace the exampl
 - places props (`prop_at`)
 - adds one camera move (`shot` or `close`)
 
+**Shot 1 decides whether anyone sees shot 2.** Put the strange or dangerous thing in frame 1, large, with a kid's face beside it. Don't open on a wide view of the street, a sign to read, or a character walking in.
+
 Read [references/staging.md](references/staging.md) for the API, the yaw and framing maths, the cast list and the faces. Only faces already stored on each rig work; see the cast notes there.
 
 ### 6. Runner (`run_<film>.py`)
@@ -123,6 +136,7 @@ Read every contact sheet. Each shot shows 3 stills (start, middle, end). Look fo
 - a camera inside something: solid green means a tree, blank means a character or wall
 - a prop missing, wrongly hidden, facing away, or drifting
 - a twist clue you can't see
+- a first frame that doesn't show the hook: look at still 1 alone, phone-sized, and ask what a stranger would see
 
 Fix the problems, then rerun only those shots: `-- qa2 "0,20,21"`. Open single stills when a sheet is ambiguous. Most films need 3-5 rounds. Check for errors with `grep -i "error\|traceback" qaN.log` and read `frames/qaN/build.json` (`"ok": false` holds the traceback).
 
@@ -151,6 +165,9 @@ Run `python <film>_post.py <nframes>`, then `bash final_<film>.sh`. The .sh copi
 - Grab 6 frames tiled into one image and check the captions and grade.
 - Send the file to the user (SendUserFile where available).
 - Add the film to the README's films table. Put any new, generally useful gotcha in `references/gotchas.md` so the next film benefits.
+
+### 11. Publish and review
+Work through parts 3 and 4 of [references/growth.md](references/growth.md): fill in `publish.md` (title checked letter by letter, the question to pin, the cover), and 48 hours after the upload run `python tools/channel_check.py @Handle`. Ask the user for "Viewed vs swiped away" and "Average percentage viewed" from YouTube Studio, because only those show whether the opening or the middle lost people. Write the result and one change for next time in `publish.md`.
 
 ## Gotchas that have cost real time
 Read [references/gotchas.md](references/gotchas.md) before staging. The worst ones:
